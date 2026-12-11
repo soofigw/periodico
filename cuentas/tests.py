@@ -141,3 +141,145 @@ class RecuperacionPasswordTests(TestCase):
                 password="NuevaPassword789!"
             )
         )
+
+@override_settings(SECURE_SSL_REDIRECT=False)
+class AutenticacionTests(TestCase):
+
+    @classmethod
+    def setUpTestData(cls):
+
+        cls.usuario = get_user_model().objects.create_user(
+            username="sofia_test",
+            email="sofia@example.com",
+            edad=21,
+            password="TestPassword123!"
+        )
+
+    def test_modelo_usuario_personalizado(self):
+
+        self.assertEqual(self.usuario.edad, 21)
+
+    def test_password_encriptada(self):
+
+        self.assertNotEqual(
+            self.usuario.password,
+            "TestPassword123!"
+        )
+
+        self.assertTrue(
+            self.usuario.check_password("TestPassword123!")
+        )
+
+    def test_pagina_login(self):
+
+        response = self.client.get(reverse("login"))
+
+        self.assertEqual(response.status_code, 200)
+
+    def test_inicio_sesion(self):
+
+        response = self.client.post(
+            reverse("login"),
+            {
+                "username": "sofia_test",
+                "password": "TestPassword123!"
+            }
+        )
+
+        self.assertEqual(response.status_code, 302)
+
+        self.assertIn("_auth_user_id", self.client.session)
+
+    def test_password_incorrecta(self):
+
+        response = self.client.post(
+            reverse("login"),
+            {
+                "username": "sofia_test",
+                "password": "incorrecta"
+            }
+        )
+
+        self.assertEqual(response.status_code, 200)
+
+        self.assertNotIn("_auth_user_id", self.client.session)
+
+    def test_cerrar_sesion(self):
+
+        self.client.force_login(self.usuario)
+
+        self.client.post(reverse("logout"))
+
+        self.assertNotIn("_auth_user_id", self.client.session)
+
+    def test_logout_no_permite_get(self):
+
+        self.client.force_login(self.usuario)
+
+        response = self.client.get(reverse("logout"))
+
+        self.assertEqual(response.status_code, 405)
+
+        self.assertIn("_auth_user_id", self.client.session)
+
+    def test_registro_usuario(self):
+
+        response = self.client.post(
+            reverse("registro"),
+            {
+                "username": "nuevolector",
+                "email": "nuevo@example.com",
+                "edad": 22,
+                "password1": "NuevaClave789!",
+                "password2": "NuevaClave789!"
+            }
+        )
+
+        self.assertEqual(response.status_code, 302)
+
+        self.assertTrue(
+            get_user_model().objects.filter(
+                username="nuevolector"
+            ).exists()
+        )
+
+        self.assertIn("_auth_user_id", self.client.session)
+
+    def test_saludo_sin_sesion(self):
+
+        response = self.client.get(reverse("inicio"))
+
+        self.assertContains(response, "Crear una cuenta")
+
+    def test_saludo_con_edad(self):
+
+        self.client.force_login(self.usuario)
+
+        response = self.client.get(reverse("inicio"))
+
+        self.assertContains(response, "sofia_test")
+        self.assertContains(response, "21 años")
+
+    def test_cambio_password(self):
+
+        self.client.force_login(self.usuario)
+
+        response = self.client.post(
+            reverse("password_change"),
+            {
+                "old_password": "TestPassword123!",
+                "new_password1": "OtraClave789!",
+                "new_password2": "OtraClave789!"
+            }
+        )
+
+        self.assertRedirects(
+            response,
+            reverse("password_change_done")
+        )
+
+        self.usuario.refresh_from_db()
+
+        self.assertTrue(
+            self.usuario.check_password("OtraClave789!")
+        )
