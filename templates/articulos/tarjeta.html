@@ -25,6 +25,13 @@
             {{ articulo.contenido|truncatewords:35 }}
         </p>
 
+        <p class="articulo-comentarios">
+
+            {{ articulo.comentarios.count }}
+            comentario{{ articulo.comentarios.count|pluralize }}
+
+        </p>
+
         <a href="{{ articulo.get_absolute_url }}"
            class="enlace-articulo">
             Leer artículo →
