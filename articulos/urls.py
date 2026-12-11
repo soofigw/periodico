@@ -1,5 +1,6 @@
 from django.urls import path
 
+
 from .views import (
     ArticuloListaView,
     ArticuloDetalleView,
@@ -7,6 +8,8 @@ from .views import (
     ArticuloEditarView,
     ArticuloEliminarView,
     MisArticulosView,
+    ComentarioCrearView,
+    ComentarioEliminarView,
 )
 
 
@@ -46,6 +49,17 @@ urlpatterns = [
         "<int:pk>/eliminar/",
         ArticuloEliminarView.as_view(),
         name="articulo_eliminar"
+    ),
+    path(
+    "<int:pk>/comentar/",
+    ComentarioCrearView.as_view(),
+    name="comentario_crear"
+    ),
+
+    path(
+        "comentarios/<int:pk>/eliminar/",
+        ComentarioEliminarView.as_view(),
+        name="comentario_eliminar"
     ),
 
 ]
