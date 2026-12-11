@@ -52,3 +52,33 @@ class Articulo(models.Model):
             "articulo_detalle",
             kwargs={"pk": self.pk}
         )
+
+class Comentario(models.Model):
+
+    articulo = models.ForeignKey(
+        Articulo,
+        on_delete=models.CASCADE,
+        related_name="comentarios"
+    )
+
+    autor = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="comentarios"
+    )
+
+    texto = models.TextField(
+        verbose_name="Comentario"
+    )
+
+    fecha = models.DateTimeField(
+        auto_now_add=True
+    )
+
+    class Meta:
+        ordering = ["fecha"]
+        verbose_name = "Comentario"
+        verbose_name_plural = "Comentarios"
+
+    def __str__(self):
+        return self.texto[:50]
