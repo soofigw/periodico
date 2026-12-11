@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+    Artículos | The Digital Journal
+{% endblock %}
+
+{% block contenido %}
+
+<div class="d-flex justify-content-between
+            align-items-center flex-wrap gap-3 mb-4">
+
+    <div>
+
+        <p class="etiqueta">EDICIÓN DIGITAL</p>
+
+        <h1 class="titulo-seccion">
+            Todos los artículos
+        </h1>
+
+        <p class="text-secondary">
+            Explora las publicaciones de nuestra comunidad.
+        </p>
+
+    </div>
+
+    {% if user.is_authenticated %}
+
+        <a href="{% url 'articulo_crear' %}"
+           class="btn btn-primary">
+            + Nuevo artículo
+        </a>
+
+    {% endif %}
+
+</div>
+
+<div class="row g-4">
+
+    {% for articulo in articulos %}
+
+        <div class="col-12 col-md-6 col-lg-4">
+
+            {% include "articulos/tarjeta.html" %}
+
+        </div>
+
+    {% empty %}
+
+        <div class="col-12">
+
+            <div class="alert alert-light border">
+                Todavía no hay artículos publicados.
+            </div>
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

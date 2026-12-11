@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+    Acceso denegado | The Digital Journal
+{% endblock %}
+
+{% block contenido %}
+
+<section class="error-pagina text-center">
+
+    <p class="etiqueta">ACCESO RESTRINGIDO</p>
+
+    <div class="codigo-error">403</div>
+
+    <h1>Acceso denegado</h1>
+
+    <p class="text-secondary">
+
+        No tienes permisos para realizar esta acción.
+
+    </p>
+
+    <p>
+
+        Solo el autor de un artículo puede editarlo
+        o eliminarlo.
+
+    </p>
+
+    <a href="{% url 'articulo_lista' %}"
+       class="btn btn-primary mt-3">
+
+        Volver a los artículos
+
+    </a>
+
+    <a href="{% url 'inicio' %}"
+       class="btn btn-outline-primary mt-3">
+
+        Ir al inicio
+
+    </a>
+
+</section>
+
+{% endblock %}

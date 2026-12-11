@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+    {{ articulo.titulo }} | The Digital Journal
+{% endblock %}
+
+{% block contenido %}
+
+<div class="contenedor-articulo">
+
+    <a href="{% url 'articulo_lista' %}"
+       class="enlace-articulo d-inline-block mb-4">
+        ← Volver a los artículos
+    </a>
+
+    <article class="articulo-detalle shadow-sm">
+
+        <p class="etiqueta">
+            {{ articulo.get_categoria_display }}
+        </p>
+
+        <h1>{{ articulo.titulo }}</h1>
+
+        <div class="articulo-meta mb-4">
+
+            Por <strong>{{ articulo.autor.username }}</strong>
+
+            · {{ articulo.fecha|date:"d F Y, H:i" }}
+
+        </div>
+
+        <hr>
+
+        <div class="articulo-contenido">
+
+            {{ articulo.contenido|linebreaks }}
+
+        </div>
+
+        {% if user.is_authenticated and user == articulo.autor %}
+
+            <hr>
+
+            <div class="d-flex gap-2 flex-wrap">
+
+                <a href="{% url 'articulo_editar' articulo.pk %}"
+                   class="btn btn-primary">
+                    Editar artículo
+                </a>
+
+                <a href="{% url 'articulo_eliminar' articulo.pk %}"
+                   class="btn btn-outline-danger">
+                    Eliminar artículo
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </article>
+
+</div>
+
+{% endblock %}

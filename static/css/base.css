@@ -197,3 +197,117 @@ body {
     }
 
 }
+
+/* ARTICULOS */
+
+.articulo-card {
+    border: 1px solid var(--borde);
+    background: white;
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.articulo-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(32, 57, 79, 0.09) !important;
+}
+
+.articulo-titulo {
+    font-family: Georgia, serif;
+    font-size: 1.45rem;
+    font-weight: bold;
+    line-height: 1.35;
+}
+
+.articulo-titulo a {
+    text-decoration: none;
+    color: var(--azul);
+}
+
+.articulo-titulo a:hover {
+    color: var(--azul-claro);
+}
+
+.articulo-meta {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.enlace-articulo {
+    color: var(--azul-claro);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.enlace-articulo:hover {
+    text-decoration: underline;
+}
+
+.contenedor-articulo {
+    max-width: 900px;
+    margin: auto;
+}
+
+.articulo-detalle,
+.editor-articulo {
+    background: white;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: clamp(24px, 5vw, 55px);
+}
+
+.articulo-detalle h1,
+.editor-articulo h1 {
+    color: var(--azul);
+    font-family: Georgia, serif;
+    font-weight: bold;
+}
+
+.articulo-detalle h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.articulo-contenido {
+    font-size: 17px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.editor-articulo {
+    max-width: 850px;
+    margin: auto;
+}
+
+.error-pagina {
+    max-width: 650px;
+    margin: 30px auto;
+    background: white;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: clamp(30px, 5vw, 60px);
+}
+
+.codigo-error {
+    color: var(--azul);
+    font-family: Georgia, serif;
+    font-size: clamp(5rem, 12vw, 8rem);
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+.error-pagina h1 {
+    color: var(--azul);
+    font-weight: bold;
+}
+
+@media (max-width: 576px) {
+
+    .articulo-contenido {
+        font-size: 15px;
+    }
+
+    .articulo-titulo {
+        font-size: 1.3rem;
+    }
+
+}

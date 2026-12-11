@@ -95,18 +95,62 @@
 
 </div>
 
-<div class="card border-0 shadow-sm">
+<div class="row g-4">
 
-    <div class="card-body p-4 text-center">
+    {% for articulo in articulos %}
 
-        <h5>Próximamente</h5>
+        <div class="col-12 col-md-6 col-lg-4">
 
-        <p class="text-secondary mb-0">
-            Los artículos de nuestra comunidad
-            aparecerán en esta sección.
-        </p>
+            {% include "articulos/tarjeta.html" %}
 
-    </div>
+        </div>
+
+    {% empty %}
+
+        <div class="col-12">
+
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-body p-5 text-center">
+
+                    <h5>Todavía no hay artículos</h5>
+
+                    <p class="text-secondary">
+
+                        Sé parte de nuestra comunidad
+                        y comparte tus ideas.
+
+                    </p>
+
+                    {% if user.is_authenticated %}
+
+                        <a href="{% url 'articulo_crear' %}"
+                           class="btn btn-primary">
+
+                            Publicar artículo
+
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+<div class="text-center mt-4">
+
+    <a href="{% url 'articulo_lista' %}"
+       class="btn btn-outline-primary">
+
+        Ver todos los artículos
+
+    </a>
 
 </div>
 

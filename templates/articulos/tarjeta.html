@@ -1,0 +1,55 @@
+<div class="card articulo-card h-100 shadow-sm">
+
+    <div class="card-body p-4">
+
+        <p class="etiqueta">
+            {{ articulo.get_categoria_display }}
+        </p>
+
+        <h3 class="articulo-titulo">
+
+            <a href="{{ articulo.get_absolute_url }}">
+                {{ articulo.titulo }}
+            </a>
+
+        </h3>
+
+        <p class="articulo-meta">
+
+            Por {{ articulo.autor.username }}
+            · {{ articulo.fecha|date:"d M Y" }}
+
+        </p>
+
+        <p>
+            {{ articulo.contenido|truncatewords:35 }}
+        </p>
+
+        <a href="{{ articulo.get_absolute_url }}"
+           class="enlace-articulo">
+            Leer artículo →
+        </a>
+
+        {% if user.is_authenticated and user == articulo.autor %}
+
+            <hr>
+
+            <div class="d-flex gap-2">
+
+                <a href="{% url 'articulo_editar' articulo.pk %}"
+                   class="btn btn-outline-primary btn-sm">
+                    Editar
+                </a>
+
+                <a href="{% url 'articulo_eliminar' articulo.pk %}"
+                   class="btn btn-outline-danger btn-sm">
+                    Eliminar
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>

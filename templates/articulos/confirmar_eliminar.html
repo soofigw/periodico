@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+    Eliminar artículo | The Digital Journal
+{% endblock %}
+
+{% block contenido %}
+
+<section class="tarjeta-cuenta shadow-sm">
+
+    <p class="etiqueta">GESTIÓN EDITORIAL</p>
+
+    <h1>Eliminar artículo</h1>
+
+    <div class="alert alert-warning mt-4">
+
+        ¿Estás seguro de que deseas eliminar el artículo
+
+        <strong>{{ object.titulo }}</strong>?
+
+        Esta acción no se puede deshacer.
+
+    </div>
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        <button type="submit"
+                class="btn btn-danger">
+            Confirmar eliminación
+        </button>
+
+        <a href="{{ object.get_absolute_url }}"
+           class="btn btn-outline-primary">
+            Cancelar
+        </a>
+
+    </form>
+
+</section>
+
+{% endblock %}
