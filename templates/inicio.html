@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+    Inicio | The Digital Journal
+{% endblock %}
+
+{% block contenido %}
+
+<section class="bienvenida mb-5">
+
+    {% if user.is_authenticated %}
+
+        <p class="etiqueta">
+            TU COMUNIDAD DIGITAL
+        </p>
+
+        <h2>
+
+            ¡Hola, {{ user.username }}!
+
+        </h2>
+
+        {% if user.edad is not None %}
+
+            <p>
+                Tienes {{ user.edad }} años.
+                Bienvenido a nuestra comunidad de lectores.
+            </p>
+
+        {% else %}
+
+            <p>
+                Bienvenido a nuestra comunidad de lectores.
+            </p>
+
+        {% endif %}
+
+    {% else %}
+
+        <p class="etiqueta">
+            FORMA PARTE DE NUESTRA COMUNIDAD
+        </p>
+
+        <h2>Las ideas merecen ser compartidas.</h2>
+
+        <p>
+            Regístrate para publicar artículos,
+            compartir conocimientos y participar
+            en las conversaciones.
+        </p>
+
+        <a href="{% url 'registro' %}"
+           class="btn btn-primary">
+
+            Crear una cuenta
+
+        </a>
+
+        <a href="{% url 'login' %}"
+           class="btn btn-outline-primary">
+
+            Iniciar sesión
+
+        </a>
+
+    {% endif %}
+
+</section>
+
+<section class="destacado mb-5">
+
+    <p class="etiqueta">
+        EDICIÓN DIGITAL
+    </p>
+
+    <h1>
+        La tecnología que está transformando
+        nuestro futuro.
+    </h1>
+
+    <p>
+        Un espacio dedicado a explorar la innovación,
+        la ciencia, la programación y el mundo
+        de los datos.
+    </p>
+
+</section>
+
+<div class="d-flex justify-content-between
+            align-items-center mb-4">
+
+    <h2 class="titulo-seccion">
+        Últimos artículos
+    </h2>
+
+</div>
+
+<div class="card border-0 shadow-sm">
+
+    <div class="card-body p-4 text-center">
+
+        <h5>Próximamente</h5>
+
+        <p class="text-secondary mb-0">
+            Los artículos de nuestra comunidad
+            aparecerán en esta sección.
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+
+{% block titulo %}
+    Iniciar sesión | The Digital Journal
+{% endblock %}
+
+{% block contenido %}
+
+<section class="tarjeta-cuenta shadow-sm">
+
+    <p class="etiqueta">CUENTAS DE USUARIO</p>
+
+    <h1>Iniciar sesión</h1>
+
+    <p class="text-secondary mb-4">
+        Bienvenido de nuevo.
+    </p>
+
+    <form method="post" novalidate>
+
+        {% csrf_token %}
+
+        {{ form|crispy }}
+
+        <input type="hidden"
+               name="next"
+               value="{{ next }}">
+
+        <button type="submit"
+                class="btn btn-primary w-100 mt-3">
+
+            Iniciar sesión
+
+        </button>
+
+    </form>
+
+    <p class="text-center mt-3">
+
+        <a href="{% url 'password_reset' %}">
+            ¿Olvidaste tu contraseña?
+        </a>
+
+    </p>
+
+    <p class="text-center mb-0">
+
+        ¿No tienes una cuenta?
+
+        <a href="{% url 'registro' %}">
+            Regístrate
+        </a>
+
+    </p>
+
+</section>
+
+{% endblock %}
